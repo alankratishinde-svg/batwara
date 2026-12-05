@@ -96,22 +96,22 @@ export function Outputs() {
 
 /* ---------- Every table splits differently (real pictures) ---------- */
 const PHOTOS = [
-  { src: "/photos/thali-gujarati.jpg", alt: "A Gujarati thali on an orange tablecloth", t: "A thali for the table", d: "Shared by everyone: split equally." },
-  { src: "/photos/paneer-tikka.jpg", alt: "Paneer tikka on skewers", t: "Paneer, only for two", d: "“Only Aditi and Bilal had it.” The rest pay nothing for it." },
-  { src: "/photos/cutting-chai.jpg", alt: "A chai wallah pouring tea at his stall in Kumbakonam", t: "Six cutting chais", d: "“Bilal had two.” Split by how many each person had.", video: "/video/making-chai.webm" },
-  { src: "/photos/rickshaw-night.jpg", alt: "An auto rickshaw at night", t: "The auto home", d: "Not on the bill. Only the people who rode share it, and whoever paid gets it back." },
+  { src: "/photos/table-spread.jpg", alt: "A table full of dishes and drinks to share", t: "The everything-to-share table", d: "A lobster roll, salad, soup and a round of drinks. Say “we shared it all” and it splits evenly in one go." },
+  { src: "/photos/brunch-spritz.jpg", alt: "Three matching drinks on a brunch table", t: "Three spritzes, one bill", d: "Same drink, same price, three ways. The obvious split takes no effort at all." },
+  { src: "/photos/cutting-chai.jpg", alt: "A chai wallah pouring tea at his stall in Kumbakonam", t: "Two cuttings for Bilal", d: "“Bilal had two.” Shares follow the glasses, not the headcount.", video: "/video/making-chai.webm" },
+  { src: "/photos/rickshaw-night.jpg", alt: "An auto rickshaw at night", t: "The ride after", d: "Never on the bill. Only the people in the auto chip in, and whoever paid gets it back." },
 ];
 
 export function Tables() {
   return (
     <section aria-labelledby="tab-h">
       <div className="grid gap-6 md:grid-cols-12" data-reveal>
-        <h2 id="tab-h" className="display text-step-head md:col-span-6">Every table splits differently</h2>
-        <p className="text-step-body text-ink md:col-span-5 md:col-start-8 md:self-end">Equal, only some people, by quantity, or an extra that was never on the bill. Say it the way you would to a friend.</p>
+        <h2 id="tab-h" className="display text-step-head md:col-span-6">No two tables split the same</h2>
+        <p className="text-step-body text-ink md:col-span-5 md:col-start-8 md:self-end">Shared plates, solo sips, the extra chai, the auto home. Tell it the way you’d tell a friend, and the maths keeps up.</p>
       </div>
       <div className="mt-10 grid gap-8 md:grid-cols-12 md:gap-6">
         <figure className="md:col-span-7" data-reveal>
-          <div className="overflow-hidden"><img src={PHOTOS[0].src} alt={PHOTOS[0].alt} className="drift aspect-[4/3] w-full object-cover" /></div>
+          <div className="overflow-hidden"><img src={PHOTOS[0].src} alt={PHOTOS[0].alt} className="drift aspect-[4/3] w-full object-cover object-[50%_32%]" /></div>
           <figcaption className="mt-3"><p className="text-step-lead">{PHOTOS[0].t}</p><p className="text-step-body">{PHOTOS[0].d}</p></figcaption>
         </figure>
         <div className="flex flex-col justify-between gap-6 md:col-span-5">
@@ -286,7 +286,7 @@ export function Footer() {
         <p className="text-muted md:text-right">2026</p>
       </div>
       <p className="mt-4 max-w-[75ch] text-[13px] text-muted">
-        Photos: “Gujrati thali” by tanbis19, CC BY 2.0 · “Paneer Tikka” by Jamie from Toronto, CC BY 2.0 · “Cutting glass of masala chai” by Dev Jadiya, CC BY-SA 4.0 · “Auto rickshaw at night” by Satyam Vishwakarma, CC0 · Video: “Making chai in Kumbakonam” by Arian Zwegers, CC BY 2.0. All via Wikimedia Commons, Flickr and the WordPress Photo Directory.
+        Table and brunch photos supplied by the site owner · “Cutting glass of masala chai” by Dev Jadiya, CC BY-SA 4.0 · “Auto rickshaw at night” by Satyam Vishwakarma, CC0 · Video: “Making chai in Kumbakonam” by Arian Zwegers, CC BY 2.0. All via Wikimedia Commons, Flickr and the WordPress Photo Directory.
       </p>
     </footer>
   );
