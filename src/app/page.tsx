@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { api, CAT_META, recentIds, remember, toJpeg } from "@/lib/client";
+import { api, CAT_META, fileToJpeg, recentIds, remember, toJpeg } from "@/lib/client";
 import { compute, rupees } from "@/lib/engine";
 import type { Expense } from "@/lib/types";
 import { Avatar, Logo } from "@/components/ui";
@@ -45,13 +45,15 @@ export default function Home() {
     }
   }
 
-  async function onFile(f?: File | null) {
+  async function onFile(input: HTMLInputElement) {
+    const f = input.files?.[0];
+    input.value = ""; // so picking the same file again still fires
     if (!f) return;
-    if (!f.type.startsWith("image/")) return setError("That's not a photo. PDFs aren't supported yet — take a screenshot of the bill instead.");
+    setError("");
     try {
-      await scan(await toJpeg(f), "scan");
-    } catch {
-      setError("Couldn't open that image. Try a JPEG or PNG.");
+      await scan(await fileToJpeg(f), "scan");
+    } catch (e) {
+      setError((e as Error).message);
     }
   }
 
@@ -63,7 +65,7 @@ export default function Home() {
     <main className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-10">
       <header className="flex items-center justify-between">
         <Logo />
-        <a href="#how" className="text-sm text-muted hover:text-ink">How it works</a>
+        <nav className="flex gap-1 text-sm"><a href="#how" className="hidden rounded-full px-3 py-1.5 text-muted hover:text-ink sm:inline">How it works</a><a href="/history" className="glass rounded-full px-3 py-1.5">History</a></nav>
       </header>
 
       <section className="mt-10 grid items-center gap-10 md:mt-20 md:grid-cols-[1.2fr_1fr] md:gap-16">
@@ -75,7 +77,7 @@ export default function Home() {
             Say who had what.<br /><span className="bg-gradient-to-r from-[#f4a64c] via-[#ef6b4a] to-[#e0456a] bg-clip-text text-transparent">We do the maths.</span>
           </h1>
           <p className="mt-6 max-w-md text-[19px] leading-[1.4] text-muted">
-            “Everyone shared the pizza, only Aditi and Bilal had the paneer.” Batwara turns that into exact shares — and shows the maths behind every rupee.
+            Split the bill, not the friendship.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -85,7 +87,7 @@ export default function Home() {
             </button>
             <button onClick={() => upload.current?.click()} disabled={!!busy}
               className="glass flex h-14 items-center justify-center rounded-full px-7 font-normal transition hover:brightness-125 disabled:opacity-60">
-              Upload photo
+              Upload photo or PDF
             </button>
           </div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -94,8 +96,8 @@ export default function Home() {
             </button>
             <button onClick={manual} disabled={!!busy} className="text-muted underline-offset-4 hover:underline">No bill? Start from scratch</button>
           </div>
-          <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.target.files?.[0])} />
-          <input ref={upload} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
+          <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.currentTarget)} />
+          <input ref={upload} type="file" accept="image/*,.heic,.heif,application/pdf" hidden onChange={(e) => onFile(e.currentTarget)} />
           {error && <p role="alert" className="pop mt-5 rounded-2xl bg-bad/10 px-4 py-3 text-sm text-bad">{error}</p>}
         </div>
 
@@ -161,11 +163,11 @@ function Recent({ recent }: { recent: { doc: Expense; updated_at: string }[] | n
   return (
     <section className="mt-16">
       <div className="flex items-end justify-between">
-        <h2 className="display text-[33px]">Your tabs</h2>
+        <h2 className="display text-[33px]">Your tabs <a href="/history" className="ml-2 align-middle text-sm text-accent hover:underline">See all →</a></h2>
         {pending > 0 && <p className="text-sm text-muted">Still to settle: <span className="num font-medium text-ink">{rupees(pending)}</span></p>}
       </div>
       <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {rows.map(({ doc, r }) => {
+        {rows.slice(0, 6).map(({ doc, r }) => {
           const open = r.transfers.length;
           return (
             <a key={doc.id} href={`/t/${doc.id}`} className="pop flex items-center gap-4 rounded-2xl bg-card shadow-lift p-4 transition hover:-translate-y-0.5 hover:shadow-md">

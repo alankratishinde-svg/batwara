@@ -11,7 +11,7 @@ const doc = (): Expense => ({
     { id: "i2", name: "Paneer Tikka", qty: 1, paise: 30000, split: null },
     { id: "i3", name: "Drinks", qty: 1, paise: 30000, split: null },
   ],
-  charges: [], extras: [], printedTotal: 120000, payer: "pA", source: "sample", readBy: "", warnings: [], settled: [],
+  charges: [], extras: [], printedTotal: 120000, payer: "pA", source: "sample", readBy: "", warnings: [], settled: [], receipt: null,
 });
 
 describe("applyOps", () => {

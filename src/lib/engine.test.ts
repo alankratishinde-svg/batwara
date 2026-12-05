@@ -6,7 +6,7 @@ const people = ["A", "B", "C"].map((n, i) => ({ id: n, name: n, color: i }));
 const base = (over: Partial<Expense> = {}): Expense => ({
   id: "x", title: "t", merchant: "", date: "", category: "food", currency: "INR",
   people, items: [], charges: [], extras: [], printedTotal: null, payer: "A",
-  source: "manual", readBy: "", warnings: [], settled: [], ...over,
+  source: "manual", readBy: "", warnings: [], settled: [], receipt: null, ...over,
 });
 const owed = (e: Expense) => Object.fromEntries(compute(e).people.map((p) => [p.id, p.owed]));
 const sum = (e: Expense) => compute(e).people.reduce((s, p) => s + p.owed, 0);

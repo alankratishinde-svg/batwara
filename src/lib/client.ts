@@ -37,6 +37,33 @@ export async function toJpeg(src: Blob | string): Promise<string> {
   }
 }
 
+/** Any bill file → JPEG data URL. Photos are downscaled; PDFs render their first page. */
+export async function fileToJpeg(f: File): Promise<string> {
+  const name = f.name.toLowerCase();
+  if (f.type === "application/pdf" || name.endsWith(".pdf")) {
+    const pdfjs = await import("pdfjs-dist");
+    // shortcut: worker copied into /public from node_modules, re-copy after upgrading pdfjs-dist
+    pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+    const pdf = await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise;
+    const page = await pdf.getPage(1);
+    const base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: Math.min(3, 1600 / Math.max(base.width, base.height)) });
+    const c = document.createElement("canvas");
+    c.width = Math.round(viewport.width);
+    c.height = Math.round(viewport.height);
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvas: c, canvasContext: g, viewport }).promise;
+    return c.toDataURL("image/jpeg", 0.88);
+  }
+  if (/heic|heif/.test(f.type) || /\.(heic|heif)$/.test(name)) {
+    try { return await toJpeg(f); } catch { throw new Error("This browser can't open HEIC photos. Open it in Photos/Preview and export as JPEG, or use Safari."); }
+  }
+  if (f.type && !f.type.startsWith("image/")) throw new Error("That file isn't a photo or PDF of a bill.");
+  try { return await toJpeg(f); } catch { throw new Error("Couldn't open that image. Try a JPEG, PNG or PDF."); }
+}
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -53,4 +80,4 @@ const KEY = "batwara.tabs";
 export const recentIds = (): string[] => {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
 };
-export const remember = (id: string) => localStorage.setItem(KEY, JSON.stringify([id, ...recentIds().filter((x) => x !== id)].slice(0, 30)));
+export const remember = (id: string) => localStorage.setItem(KEY, JSON.stringify([id, ...recentIds().filter((x) => x !== id)].slice(0, 200)));

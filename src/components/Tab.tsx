@@ -125,7 +125,7 @@ function Shell({ children, saving }: { children: React.ReactNode; saving?: boole
     <main className="mx-auto max-w-6xl px-4 pt-4 md:px-8">
       <header className="mb-5 flex items-center justify-between">
         <Logo />
-        <span className="text-xs text-muted" aria-live="polite">{saving ? "Saving…" : "Saved"}</span>
+        <div className="flex items-center gap-3"><span className="text-xs text-muted" aria-live="polite">{saving ? "Saving…" : "Saved"}</span><a href="/history" className="glass rounded-full px-3 py-1.5 text-sm">History</a></div>
       </header>
       {children}
     </main>
@@ -161,6 +161,7 @@ function BillHeader({ doc, result, edit }: { doc: Expense; result: Result; edit:
           </select>
           <Inline value={doc.title} label="Title" className="display block w-full min-w-0 bg-transparent text-[26px] md:text-[36px]"
             onSave={(v) => v && edit(`Renamed to ${v}`, (d) => { d.title = v.slice(0, 80); })} />
+          {doc.receipt && <a href={`/api/receipts/${doc.receipt}`} target="_blank" rel="noopener" className="label mt-2 inline-block rounded-full border border-white/25 px-2.5 py-0.5 text-[10px] hover:bg-white/10">View bill photo ↗</a>}
           <p className="mt-2 text-xs text-ink/60">
             {[doc.date, doc.source === "sample" ? "Sample bill" : doc.source === "scan" ? "Scanned" : "Entered by hand", doc.readBy && `read by ${doc.readBy}`].filter(Boolean).join(" · ")}
           </p>

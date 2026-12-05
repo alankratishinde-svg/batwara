@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { askJSON, AIError } from "@/lib/ai";
-import { ipOf, limited } from "@/lib/db";
+import { ipOf, limited, sql } from "@/lib/db";
 import { CATEGORIES, CHARGE_KINDS, type Expense } from "@/lib/types";
 
 export const maxDuration = 60;
@@ -72,11 +72,22 @@ export async function POST(req: Request) {
     else if (Math.abs(printedTotal - computed) > 100)
       warnings.push(`The bill says ₹${(printedTotal / 100).toFixed(2)} but the lines add up to ₹${(computed / 100).toFixed(2)}. Check for a missed or misread line.`);
 
+    // keep the photo for history; a failed save only means no thumbnail, never a failed scan
+    let receipt: string | null = null;
+    if (sql) {
+      try {
+        const id = crypto.randomUUID();
+        const b64 = image.slice(image.indexOf(",") + 1);
+        await sql`insert into bw_receipts (id, mime, data, bytes) values (${id}, ${image.slice(5, image.indexOf(";"))}, decode(${b64}, 'base64'), ${Math.floor((b64.length * 3) / 4)})`;
+        receipt = id;
+      } catch {}
+    }
+
     const draft: Omit<Expense, "id" | "people" | "payer" | "source" | "settled"> = {
       title: data.merchant?.slice(0, 80) || "Scanned bill",
       merchant: data.merchant?.slice(0, 80) || "",
       date: /^\d{4}-\d{2}-\d{2}$/.test(data.date ?? "") ? data.date! : "",
-      category: data.category, currency: "INR", items, charges, extras: [], printedTotal, readBy: model.replace(/:free$/, ""), warnings,
+      category: data.category, currency: "INR", items, charges, extras: [], printedTotal, readBy: model.replace(/:free$/, ""), warnings, receipt,
     };
     return Response.json({ draft });
   } catch (e) {

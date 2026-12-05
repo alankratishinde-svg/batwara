@@ -37,3 +37,14 @@ create table if not exists bw_rate (
   n int not null,
   primary key (key, win)
 );
+
+-- Bill photos, kept so the history page can show past uploads. Reached only by unguessable id.
+create table if not exists bw_receipts (
+  id uuid primary key,
+  expense_id uuid references bw_expenses(id) on delete cascade,
+  mime text not null,
+  data bytea not null,
+  bytes int not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists bw_receipts_expense on bw_receipts (expense_id);

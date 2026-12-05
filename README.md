@@ -63,8 +63,9 @@ non-bill photo (rejected with reason), bad input (400), stale edit (409), 375px 
 - `bw_activity` — every change: source (scan/manual/voice/text/undo/settle), summary, full snapshot.
 - `bw_ai_log` — model, latency, success. Never the receipt or the user's words.
 - `bw_rate` — Postgres rate limiter (hashed IPs).
+- `bw_receipts` — scanned bill photos (JPEG, bytea), linked to their tab, served at `/api/receipts/:id` only once claimed by a tab.
 
-Bill photos are **not stored**: only the extracted lines are saved.
+**History** (`/history`): every tab opened on this device, with its bill photo, totals, status filters, search, and every payment (pending and marked paid).
 
 ## Demo script (2 minutes)
 1. Home → **Try a sample dinner bill**. The scan line runs; the model reads 3 items, CGST, SGST, ₹1,260.
@@ -77,6 +78,7 @@ Bill photos are **not stored**: only the extracted lines are saved.
 8. **Settle up** → 2 payments; **Share** sends a WhatsApp-ready summary with the link.
 
 ## Known limits
-- PDFs are not read; use a screenshot. Free models take ~5–15 s per call.
+- PDFs: the first page is rendered in the browser (pdf.js) and read like a photo. HEIC opens in Safari; other browsers ask for a JPEG. Free models take ~5–15 s per call.
+- History is per device (tab links kept in the browser), since there is no login.
 - No login: a tab is reachable by its unguessable link, like a shared doc.
 - Free OpenRouter models can be rate limited at peak; the app falls back to a second model, then tells the user to retry or type.

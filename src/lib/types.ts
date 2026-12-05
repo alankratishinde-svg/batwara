@@ -68,5 +68,6 @@ export const Expense = z.object({
   readBy: z.string().default(""), // which model read the bill
   warnings: z.array(z.string()).default([]),
   settled: z.array(Settled).default([]),
+  receipt: z.string().uuid().nullable().default(null), // stored bill photo, served by /api/receipts/[id]
 });
 export type Expense = z.infer<typeof Expense>;
