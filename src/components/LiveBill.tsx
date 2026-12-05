@@ -70,7 +70,7 @@ export default function LiveBill() {
                     const w = it.split?.kind === "shares" ? it.split.shares[p.id] : undefined;
                     return (
                       <button key={p.id} onClick={() => toggle(it.id, p.id)} aria-pressed={on} aria-label={`${p.name} had ${it.name}`}
-                        className={`press flex items-center gap-1 rounded-full py-0.5 pl-0.5 pr-2 text-[13px] ${on ? "bg-[#e7e3df]" : "opacity-40"}`}>
+                        className={`press flex items-center gap-1 rounded-full py-0.5 pl-0.5 pr-2 text-[13px] ${on ? "bg-[#e4ddd2]" : "opacity-40"}`}>
                         <Avatar p={p} size={20} dim={!on} />{p.name}{w && w > 1 ? ` ×${w}` : ""}
                       </button>
                     );
@@ -92,7 +92,7 @@ export default function LiveBill() {
                 const on = used.includes(i);
                 return (
                   <button key={ph.say} onClick={() => setUsed((u) => (u.includes(i) ? u.filter((x) => x !== i) : [...u, i]))} aria-pressed={on}
-                    className={`press rounded-full px-3 py-1.5 text-left text-[14px] ${on ? "bg-accent text-accent-ink" : "bg-raise text-ink hover:bg-[#3a3137]"}`}>
+                    className={`press rounded-full px-3 py-1.5 text-left text-[14px] ${on ? "bg-accent text-accent-ink" : "bg-raise text-ink hover:bg-[#263132]"}`}>
                     “{ph.say}”
                   </button>
                 );
@@ -109,7 +109,7 @@ export default function LiveBill() {
                     <p className="text-[15px]">{person.name}</p>
                     <p className="text-[13px] text-muted">{p.net > 0 ? `gets back ${rupees(p.net)}` : p.net < 0 ? `pays ${rupees(-p.net)}` : "even"}</p>
                   </div>
-                  <p className="num text-[18px]">{rupees(p.owed)}</p>
+                  <p className="figure text-[22px]">{rupees(p.owed)}</p>
                 </li>
               );
             })}

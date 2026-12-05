@@ -84,7 +84,7 @@ export default function History() {
           <div key={k as string} className={`glass relative overflow-hidden rounded-3xl p-4 md:p-5 ${hot ? "" : ""}`}>
             {hot && <div className="sun pointer-events-none absolute -right-10 -top-10 h-28 w-28 opacity-80 blur-[2px]" />}
             <p className="relative text-muted">{k}</p>
-            <p className="num relative mt-2 text-2xl md:text-3xl">{v}</p>
+            <p className="figure relative mt-2 text-[28px] md:text-[34px]">{v}</p>
             <p className="relative mt-1 text-[13px] text-muted">{s}</p>
           </div>
         ))}

@@ -33,14 +33,14 @@ function Sheet({ i }: { i: number }) {
         {DEMO.items.map((it) => <p key={it.id} className="mt-2 flex justify-between"><span>{it.name}{it.qty > 1 ? ` ×${it.qty}` : ""}</span><span className="num">{rupees(it.paise)}</span></p>)}
         {DEMO.charges.map((c) => <p key={c.id} className="mt-2 flex justify-between text-[#6b6266]"><span>{c.label}</span><span className="num">{rupees(c.paise)}</span></p>)}
         <p className="mt-3 flex justify-between font-medium"><span>Grand total</span><span className="num">₹1,260</span></p>
-        <p className="mt-4 rounded-[8px] bg-[#e7e3df] px-3 py-2 text-[13px]">Read by Gemma 4 · lines add up to the printed total</p>
+        <p className="mt-4 rounded-[8px] bg-[#e4ddd2] px-3 py-2 text-[13px]">Read by Gemma 4 · lines add up to the printed total</p>
       </div>
     );
   if (i === 1) {
     const a = R.people.find((p) => p.id === "a")!;
     return (
       <div data-ui className="w-[min(560px,86vw)] rounded-[10px] bg-sheet p-6 text-[16px] text-sheet-ink">
-        <div className="flex items-center gap-3"><Avatar p={name("a")} size={36} /><div><p className="font-medium">Aditi’s share</p><p className="text-[13px] text-[#6b6266]">Every line, and why</p></div><p className="num ml-auto text-[22px]">{rupees(a.owed)}</p></div>
+        <div className="flex items-center gap-3"><Avatar p={name("a")} size={36} /><div><p className="font-medium">Aditi’s share</p><p className="text-[13px] text-[#6b6266]">Every line, and why</p></div><p className="figure ml-auto text-[26px]">{rupees(a.owed)}</p></div>
         {a.lines.map((l, k) => <p key={k} className="mt-2 flex justify-between gap-4"><span>{l.label} <span className="text-[13px] text-[#6b6266]">{l.note}</span></span><span className="num">{rupees(l.paise)}</span></p>)}
       </div>
     );
@@ -51,7 +51,7 @@ function Sheet({ i }: { i: number }) {
         <p className="font-medium">Settle up</p>
         <p className="text-[13px] text-[#6b6266]">{R.transfers.length} UPI payments clear the whole evening</p>
         {R.transfers.map((t) => (
-          <div key={t.from + t.to} className="mt-3 flex items-center gap-3 rounded-[8px] bg-[#e7e3df] px-3 py-2.5">
+          <div key={t.from + t.to} className="mt-3 flex items-center gap-3 rounded-[8px] bg-[#e4ddd2] px-3 py-2.5">
             <Avatar p={name(t.from)} size={26} /><span>{name(t.from).name} pays {name(t.to).name}</span><span className="num ml-auto font-medium">{rupees(t.paise)}</span>
           </div>
         ))}
@@ -145,7 +145,7 @@ function StageFragment({ s }: { s: number }) {
       <div data-ui className="relative w-[300px] overflow-hidden rounded-[10px] bg-sheet p-4 text-[14px] text-sheet-ink">
         <div className="scanline pointer-events-none absolute inset-x-0 h-0.5 bg-accent" />
         {DEMO.items.map((it) => <p key={it.id} className="flex justify-between py-1"><span>{it.name}</span><span className="num">{rupees(it.paise)}</span></p>)}
-        <p className="mt-2 rounded-[6px] bg-[#e7e3df] px-2 py-1 text-[13px]">3 items, 2 taxes found · total matches</p>
+        <p className="mt-2 rounded-[6px] bg-[#e4ddd2] px-2 py-1 text-[13px]">3 items, 2 taxes found · total matches</p>
       </div>
     );
   if (s === 1)
@@ -161,7 +161,7 @@ function StageFragment({ s }: { s: number }) {
     return (
       <div data-ui className="w-[360px] space-y-2 rounded-[10px] bg-raise p-4 text-[14px]">
         <p className="ml-auto w-fit max-w-[85%] rounded-[14px] bg-surface px-3 py-2">“Chirag ne paneer nahi khaya, aur cab 300 Aditi aur Chirag ka.”</p>
-        <div className="max-w-[90%] rounded-[14px] bg-[#e7e3df] px-3 py-2 text-sheet-ink">Done.<br /><span className="text-[13px] text-[#6b6266]">Paneer Tikka: Aditi, Bilal · Added Cab ₹300: Aditi, Chirag</span></div>
+        <div className="max-w-[90%] rounded-[14px] bg-[#e4ddd2] px-3 py-2 text-sheet-ink">Done.<br /><span className="text-[13px] text-[#6b6266]">Paneer Tikka: Aditi, Bilal · Added Cab ₹300: Aditi, Chirag</span></div>
       </div>
     );
   return (
@@ -189,7 +189,7 @@ export function Stages() {
       <div className="bg-surface px-6 pb-6 md:px-10 md:pb-10">
         <label className="sr-only" htmlFor="stage">Step</label>
         <input id="stage" type="range" min={0} max={3} step={1} value={s} onChange={(e) => setS(+e.target.value)}
-          className="h-10 w-full cursor-pointer accent-[#ff4f6d]" aria-valuetext={STAGES[s].n} />
+          className="h-10 w-full cursor-pointer accent-[#ff6a3d]" aria-valuetext={STAGES[s].n} />
       </div>
     </section>
   );
@@ -266,7 +266,7 @@ export function Close() {
           <span className="block">Dinner with</span>
           <span className="flex flex-wrap items-baseline gap-x-[0.25em] gap-y-2">
             <input value={names} onChange={(e) => setNames(e.target.value)} placeholder="Aditi, Bilal" aria-label="Who was at the table"
-              className="h-[1.1em] w-full min-w-0 rounded-[12px] bg-surface px-[0.3em] outline-none placeholder:text-muted focus:bg-raise md:w-[7.5em]" />
+              className="h-[1.1em] w-full min-w-0 rounded-[12px] bg-raise px-[0.3em] outline-none placeholder:text-muted focus:ring-2 focus:ring-accent md:w-[7.5em]" />
             <button disabled={busy} className="press h-[1.1em] rounded-[12px] bg-accent px-[0.3em] text-accent-ink disabled:opacity-60">{busy ? "…" : "split it"}</button>
           </span>
         </h2>

@@ -159,7 +159,7 @@ function BillHeader({ doc, result, edit }: { doc: Expense; result: Result; edit:
             className="mb-3 rounded-full bg-raise px-3 py-1 text-[13px]">
             {CATEGORIES.map((c) => <option key={c} value={c}>{CAT_META[c].label}</option>)}
           </select>
-          <h1><Inline value={doc.title} label="Bill name" className="display block w-full min-w-0 bg-transparent text-[26px] md:text-[36px]"
+          <h1><Inline value={doc.title} label="Bill name" className="display block w-full min-w-0 bg-transparent text-[22px] md:text-[36px]"
             onSave={(v) => v && edit(`Renamed to ${v}`, (d) => { d.title = v.slice(0, 80); })} /></h1>
           {doc.receipt && <a href={`/api/receipts/${doc.receipt}`} target="_blank" rel="noopener" className="mt-2 inline-block rounded-full bg-raise px-2.5 py-0.5 text-[13px] hover:bg-line">View bill photo ↗</a>}
           <p className="mt-2 text-[13px] text-ink/60">
@@ -168,7 +168,7 @@ function BillHeader({ doc, result, edit }: { doc: Expense; result: Result; edit:
         </div>
         <div className="shrink-0 text-right">
           <p className="text-[13px] text-ink/60">Total</p>
-          <p className="num text-[28px] md:text-[40px]">{rupees(result.grandTotal)}</p>
+          <p className="figure text-[28px] md:text-[44px]">{rupees(result.grandTotal)}</p>
           {result.extrasTotal > 0 && <p className="num text-[13px] leading-tight text-ink/60">bill {rupees(result.billTotal)}<br className="md:hidden" /> + extras {rupees(result.extrasTotal)}</p>}
         </div>
       </div>
@@ -434,7 +434,7 @@ function Results({ doc, result, edit }: { doc: Expense; result: Result; edit: Ed
                     <p className="font-medium">{p.name}</p>
                     <p className="text-[13px] text-muted">{r.paid ? `paid ${rupees(r.paid)} · ` : ""}{r.net > 0 ? <span className="text-good">gets back {rupees(r.net)}</span> : r.net < 0 ? <span>owes {rupees(-r.net)}</span> : "even"}</p>
                   </div>
-                  <p className="num text-lg font-medium">{rupees(r.owed)}</p>
+                  <p className="figure text-[22px] font-medium">{rupees(r.owed)}</p>
                 </button>
                 {open === r.id && (
                   <div className="pop px-4 pb-3 pt-1 text-sm">

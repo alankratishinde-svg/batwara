@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
-/* Batwara. Direction: "The product performs" (taste-skill, seed 1588177549).
-   Flat dark plum ground, one step lighter for surfaces, neutral ink, one coral-pink accent on actions.
-   One face (Switzer), five sizes. No gradients, glass, glows, shadows at rest or monospace. */
+/* Batwara. Layout: "The product performs" (taste-skill). Look chosen by the owner:
+   their grainy teal-and-orange glow photo as the page, Bodoni Moda for headings and big figures,
+   Switzer for reading, the glow's orange on actions, teal-black panels. */
 @theme {
-  --color-paper: #1a1418;    /* ground */
-  --color-surface: #251e23;  /* one step up */
-  --color-raise: #30282e;    /* two steps up: hover, selected */
-  --color-card: #251e23;
-  --color-ink: #f3f0f1;
-  --color-muted: #c4b9bf;
-  --color-line: #3a3137;
-  --color-accent: #ff4f6d;
-  --color-accent-ink: #1a1418;
-  --color-accent-soft: #3a2229;
-  --color-sheet: #ececea;    /* paper of a printed bill */
-  --color-sheet-ink: #1d191b;
-  --color-butter: #f3f0f1;
-  --color-night: #120e11;
+  --color-paper: #0e1415;    /* ground: the photo's darkest teal-black */
+  --color-surface: rgb(16 23 24 / 0.86);  /* panels: let the glow show at the edges */
+  --color-raise: #1c2627;    /* hover, selected */
+  --color-card: rgb(16 23 24 / 0.86);
+  --color-ink: #f1ece4;
+  --color-muted: #b4bab6;
+  --color-line: #2a3536;
+  --color-accent: #ff6a3d;
+  --color-accent-ink: #14100e;
+  --color-accent-soft: rgb(255 106 61 / 0.18);
+  --color-sheet: #f1ece4;    /* paper of a printed bill */
+  --color-sheet-ink: #1a1514;
+  --color-butter: #f1ece4;
+  --color-night: #090d0e;
   --color-good: #6fd6a0;
   --color-warn: #f5b862;
   --color-bad: #ff7a8a;
   --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Bodoni Moda", "Didot", Georgia, serif;
   --shadow-lift: none;
   --shadow-glow: none;
 
@@ -34,14 +35,22 @@
 
 html { background: var(--color-paper); color: var(--color-ink); -webkit-tap-highlight-color: transparent; color-scheme: dark; }
 body { font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.01em; line-height: 1.45; }
+/* the owner's glow photo, fixed behind every page (a pseudo-element, since iOS ignores background-attachment: fixed);
+   a light neutral scrim keeps text readable where the orange is brightest */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgb(10 14 15 / 0.28), rgb(10 14 15 / 0.28)), url("/bg-glow.webp") right 62% / cover no-repeat;
+}
+@media (max-width: 767px) { body::before { background-position: center, center bottom; } }
 
 .num { font-variant-numeric: tabular-nums; }
-.display { font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; }
+.display { font-family: var(--font-serif); font-optical-sizing: auto; font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; }
+.figure { font-family: var(--font-serif); font-optical-sizing: auto; font-variant-numeric: lining-nums; }
 .label { font-size: 13px; color: var(--color-muted); }
 
 /* surfaces: a tone step, never blur or a glow */
 .glass { background: var(--color-surface); }
-.glass-light { background: var(--color-surface); }
+.glass-light { background: #101718; }
 .sunfill { background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; }
 .sun { display: none; }
 
