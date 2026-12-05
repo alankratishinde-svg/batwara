@@ -1,39 +1,58 @@
 @import "tailwindcss";
 
-/* Batwara: receipt paper, ink, and one loud marigold. */
+/* Batwara design system.
+   Structure from DESIGN.md (Jeton): one geometric sans, weights 400–500 only, oversized tight headlines,
+   flat cards lifted from below, pill controls, a single chromatic accent.
+   Palette from the KOH reference: sage-mist canvas, near-black shell, coral accent, blush pills,
+   butter-cream logotype, frosted glass over organic coral/sage forms. */
 @theme {
-  --color-paper: #f4efe4;
-  --color-card: #fffdf8;
-  --color-ink: #17140f;
-  --color-muted: #6f685c;
-  --color-line: #e2d9c8;
-  --color-accent: #ff5a1f;
-  --color-accent-soft: #ffe4d6;
-  --color-good: #1d7f55;
-  --color-warn: #b86e00;
-  --color-bad: #c2362b;
+  --color-paper: #dce2db;   /* sage mist canvas */
+  --color-card: #f7f7f2;    /* card surface */
+  --color-ink: #1f2a24;     /* body text, green-black */
+  --color-muted: #64716a;
+  --color-line: #c6cfc5;
+  --color-accent: #c8553d;  /* coral: the one chromatic voice */
+  --color-accent-soft: #f0d2c8; /* blush pill */
+  --color-butter: #efe9b4;  /* logotype on dark */
+  --color-sage: #8da394;
+  --color-night: #121513;   /* dark shell */
+  --color-good: #3b7a59;
+  --color-warn: #9a5f1a;
+  --color-bad: #b23a31;
   --font-sans: var(--nf-body);
-  --font-display: var(--nf-display);
-  --font-mono: var(--nf-mono);
+  --shadow-lift: 0 -4px 16px rgb(0 0 0 / 0.05), 0 1px 0 rgb(0 0 0 / 0.02);
+  --shadow-glow: 0 8px 24px rgb(200 85 61 / 0.14), 0 2px 8px rgb(200 85 61 / 0.07);
 }
 
 html { background: var(--color-paper); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
-body { font-family: var(--nf-body), system-ui, sans-serif; }
-.num { font-family: var(--nf-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.display { font-family: var(--nf-display), serif; letter-spacing: -0.03em; }
+body { font-family: var(--nf-body), ui-sans-serif, system-ui, sans-serif; font-weight: 400; letter-spacing: 0.005em; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.display { font-weight: 500; letter-spacing: 0.01em; line-height: 0.95; }
+.label { font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; }
 
-/* torn receipt edge */
-.torn { --z: 10px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; padding-bottom: calc(var(--z) + 1rem); }
-.grain { background-image: radial-gradient(rgb(23 20 15 / 0.035) 1px, transparent 1px); background-size: 3px 3px; }
+/* organic coral / sage / blush forms on the dark shell (KOH hero, no photography) */
+.blobs {
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(40% 36% at 16% 20%, #e07a5f 0%, #d9735a 30%, transparent 72%),
+    radial-gradient(32% 32% at 84% 16%, #8fb8b2 0%, #7fa6a2 28%, transparent 72%),
+    radial-gradient(36% 32% at 72% 80%, #f0c2b2 0%, #e9b8a9 28%, transparent 72%),
+    radial-gradient(30% 28% at 20% 84%, #7d9f88 0%, #6f8f7a 28%, transparent 72%),
+    radial-gradient(24% 24% at 50% 52%, #46666e 0%, transparent 75%);
+}
+.glass { background: rgb(255 255 255 / 0.13); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); border: 1px solid rgb(255 255 255 / 0.28); }
+.glass-light { background: rgb(247 247 242 / 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 
-@keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
-.pop { animation: pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes pop { from { transform: scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.pop { animation: pop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
 @keyframes flash { 0% { background: var(--color-accent-soft); } 100% { background: transparent; } }
 .flash { animation: flash 1.4s ease-out; }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(255 90 31 / 0.5); } 100% { box-shadow: 0 0 0 18px rgb(255 90 31 / 0); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(200 85 61 / 0.45); } 100% { box-shadow: 0 0 0 18px rgb(200 85 61 / 0); } }
 .listening { animation: pulse-ring 1.1s infinite; }
 @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
 .scanline { animation: scan 1.6s ease-in-out infinite alternate; }
+@keyframes drift { 0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } 50% { background-position: 12px -8px, -10px 6px, 8px 10px, -6px -10px, 0 0; } }
+.blobs.alive { animation: drift 14s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 

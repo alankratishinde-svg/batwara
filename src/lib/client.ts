@@ -1,7 +1,8 @@
 "use client";
 // Browser helpers: image prep, API calls, recent tabs list.
 
-export const PALETTE = ["#e8553d", "#178f8a", "#7b5cd6", "#d49a00", "#d6457f", "#2f7fd8", "#6b8e23", "#9a4f96", "#e07b39", "#3a9d5d"];
+// muted, KOH-toned identities; each passes white-text contrast
+export const PALETTE = ["#c8553d", "#3f7f7a", "#6a5390", "#a07a1f", "#b2506f", "#4a74a6", "#5f7a3a", "#8a4d7f", "#b0643a", "#3d7a58"];
 export const colorOf = (i: number) => PALETTE[i % PALETTE.length];
 
 export const CAT_META: Record<string, { icon: string; label: string }> = {
