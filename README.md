@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Batwara — split the bill by saying who had what
 
-## Getting Started
+**Live:** https://batwara-ruddy.vercel.app
 
-First, run the development server:
+Snap a bill. Say *"everyone shared the pizza, only A and B had the paneer, add 300 for the cab, A and C only."*
+Batwara turns that into exact shares, explains every rupee, and tells you the fewest UPI transfers that settle it.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## How it works (receipt → settlement)
+
+```
+photo ──► /api/scan ──► open-weight vision model (Gemma 4 via OpenRouter, free)
+                         returns lines, GST, discounts, total + "unsure" flags
+                         server checks: lines + charges vs printed total → warnings
+voice ──► /api/listen ─► Deepgram Nova-3 (multilingual: English + Hinglish, names as keyterms)
+text/voice ► /api/command ► model returns OPERATIONS only (set_split, add_extra, ...)
+                         never amounts it computed itself; ambiguous → asks one question
+browser: applyOps()  ──► validates every person/item reference, all-or-nothing
+         compute()   ──► deterministic integer-paise engine, exact fractions,
+                         one rounding step per person, totals always reconcile
+         PUT /api/expenses/:id ─► Neon Postgres, optimistic version check,
+                         full snapshot per change in bw_activity (audit + undo)
+reply ──► /api/speak ──► Deepgram Aura reads the answer aloud (voice in → voice out)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**The AI never does arithmetic.** It only proposes edits. `src/lib/engine.ts` does all money maths in paise.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Calculation rules
+- Each line is split as an exact fraction among its people (equal, quantity, %, or exact ₹).
+- Taxes, service charge and discounts follow consumption (proportional to each person's items); tips default to equal. Both can be switched per charge.
+- Each person's total is rounded **once**. Leftover paise go to the largest remainders, ties to whoever owes least, so nobody is off by more than 1 paisa and the shares always add up to the bill. The breakdown shows that as a "Rounding" line.
+- Settle-up is greedy largest-debtor → largest-creditor, at most n−1 transfers. Recorded payments reduce what is left. Nothing is paid automatically.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run locally
 
-## Learn More
+```bash
+npm install
+cp .env.example .env.local   # fill in the three keys
+node --env-file=.env.local scripts/db-setup.mjs
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | What for | Cost |
+|---|---|---|
+| `OPENROUTER_API_KEY` | bill reading + understanding instructions (free `:free` open-weight models only) | ₹0 |
+| `DEEPGRAM_API_KEY` | speech-to-text (Nova-3) and spoken replies (Aura) | $200 free credit |
+| `DATABASE_URL` | Neon Postgres connection string | free tier |
+| `AI_MODELS` (optional) | comma list of OpenRouter models to try in order | |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Secrets stay server-side; the browser never sees a key.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tests
 
-## Deploy on Vercel
+```bash
+npx vitest run   # 15 tests: engine (brief's ₹483.33/₹483.33/₹333.34 example, GST+discount, refunds,
+                 # quantity/percent/amount, removed people, multi-payer settle-up) + operation validation
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Manual QA done on local and production: sample scan → people → full demo sentence → correction → undo → reload (persisted),
+non-bill photo (rejected with reason), bad input (400), stale edit (409), 375px mobile layout, voice routes.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Data model (Neon)
+- `bw_expenses` — one row per tab: the validated JSON document (`src/lib/types.ts`) + version.
+- `bw_activity` — every change: source (scan/manual/voice/text/undo/settle), summary, full snapshot.
+- `bw_ai_log` — model, latency, success. Never the receipt or the user's words.
+- `bw_rate` — Postgres rate limiter (hashed IPs).
+
+Bill photos are **not stored**: only the extracted lines are saved.
+
+## Demo script (2 minutes)
+1. Home → **Try a sample dinner bill**. The scan line runs; the model reads 3 items, CGST, SGST, ₹1,260.
+2. Add **Aditi, Bilal, Chirag** (tap the quick names). Default: everyone shares everything.
+3. Tap the mic and say: *"Split the pizza between all three. Aditi and Bilal shared the paneer, Chirag didn't eat it. Everyone shared the drinks. Add a hundred rupees tip. Also a cab of 300, only Aditi and Chirag, Chirag paid for it."*
+4. Watch rows flash and the ticked change list; the reply is spoken back.
+5. Tap **Chirag** → every line: pizza ₹200, soda ₹100, GST ₹7.50 + ₹7.50, tip ₹33.33, cab ₹150, rounding ₹0.01 = ₹498.34. Footer: shares add up to ₹1,660 ✓.
+6. Say *"Actually Chirag also had some paneer"* → numbers change → **Undo**.
+7. Show honesty: say *"split the dessert with Rahul"* → it asks which item, changes nothing.
+8. **Settle up** → 2 payments; **Share** sends a WhatsApp-ready summary with the link.
+
+## Known limits
+- PDFs are not read; use a screenshot. Free models take ~5–15 s per call.
+- No login: a tab is reachable by its unguessable link, like a shared doc.
+- Free OpenRouter models can be rate limited at peak; the app falls back to a second model, then tells the user to retry or type.
