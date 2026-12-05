@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="900" viewBox="0 0 560 900">
+  <rect width="560" height="900" fill="#fbfaf6"/>
+  <g font-family="Courier New, Courier, monospace" fill="#222" font-size="20">
+    <text x="280" y="70" text-anchor="middle" font-size="30" font-weight="bold">THE TANDOOR HOUSE</text>
+    <text x="280" y="102" text-anchor="middle">12th Main, Indiranagar, Bengaluru</text>
+    <text x="280" y="128" text-anchor="middle">GSTIN: 29ABCDE1234F1Z5</text>
+    <text x="40" y="175">Bill No: 4471      Table: 7</text>
+    <text x="40" y="203">Date: 05/12/2026   Time: 21:42</text>
+    <text x="40" y="240">------------------------------------</text>
+    <text x="40" y="268">ITEM              QTY  RATE  AMOUNT</text>
+    <text x="40" y="294">------------------------------------</text>
+    <text x="40" y="330">Margherita Pizza    1   600   600.00</text>
+    <text x="40" y="366">Paneer Tikka        1   300   300.00</text>
+    <text x="40" y="402">Fresh Lime Soda     3   100   300.00</text>
+    <text x="40" y="438">------------------------------------</text>
+    <text x="40" y="474">Sub Total                    1200.00</text>
+    <text x="40" y="508">CGST @ 2.5%                    30.00</text>
+    <text x="40" y="542">SGST @ 2.5%                    30.00</text>
+    <text x="40" y="578">------------------------------------</text>
+    <text x="40" y="618" font-size="26" font-weight="bold">GRAND TOTAL         Rs 1260.00</text>
+    <text x="40" y="654">------------------------------------</text>
+    <text x="280" y="700" text-anchor="middle">Paid by: UPI</text>
+    <text x="280" y="750" text-anchor="middle">Thank you! Visit again.</text>
+    <text x="280" y="800" text-anchor="middle" font-size="16" fill="#777">SAMPLE BILL — FOR DEMO</text>
+  </g>
+</svg>
