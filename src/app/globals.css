@@ -78,6 +78,8 @@ body::before {
 .flash { animation: flash 1.4s ease-out; }
 @keyframes ring { 50% { transform: scale(1.08); } }
 .listening { animation: ring 1.1s ease-in-out infinite; } /* the mic is recording */
+@keyframes wave { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1.15); } }
+.wave { animation: wave 0.7s ease-in-out infinite; transform-origin: center; }
 @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
 .scanline { animation: scan 1.6s ease-in-out infinite alternate; }
 

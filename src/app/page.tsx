@@ -5,7 +5,7 @@ import { api, CAT_META, fileToJpeg, recentIds, remember, toJpeg } from "@/lib/cl
 import { compute, rupees } from "@/lib/engine";
 import type { Expense } from "@/lib/types";
 import { Avatar, Logo } from "@/components/ui";
-import LiveBill from "@/components/LiveBill";
+import VoiceHero from "@/components/VoiceHero";
 import { BuiltOn, Close, Faq, Footer, Outputs, Stages, Tables, useReveal } from "@/components/Landing";
 
 type Draft = Omit<Expense, "id" | "people" | "payer" | "source" | "settled">;
@@ -106,7 +106,7 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            <LiveBill />
+            <VoiceHero />
           )}
         </div>
       </section>

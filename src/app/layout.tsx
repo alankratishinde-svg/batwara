@@ -9,7 +9,7 @@ export const viewport: Viewport = { themeColor: "#0e1415", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className="antialiased">
+    <html lang="en-IN" className="antialiased" suppressHydrationWarning>
       <head>
         {/* Reading text: Switzer, 400 and 500 */}
         <link rel="preconnect" href="https://api.fontshare.com" />
