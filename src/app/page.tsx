@@ -68,11 +68,11 @@ export default function Home() {
 
       <section className="mt-10 grid items-center gap-10 md:mt-20 md:grid-cols-[1.2fr_1fr] md:gap-16">
         <div>
-          <p className="label inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1.5 text-ink">
+          <p className="label glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-ink">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Bill splitting that listens
           </p>
-          <h1 className="display mt-6 text-[3.4rem] md:text-[76px] xl:text-[96px]">
-            Snap the bill.<br />Say who<br className="md:hidden" /> had what.<br /><span className="text-accent">Done.</span>
+          <h1 className="display mt-6 text-[3rem] md:text-[62px] xl:text-[78px]">
+            Say who had what.<br /><span className="bg-gradient-to-r from-[#f4a64c] via-[#ef6b4a] to-[#e0456a] bg-clip-text text-transparent">We do the maths.</span>
           </h1>
           <p className="mt-6 max-w-md text-[19px] leading-[1.4] text-muted">
             “Everyone shared the pizza, only Aditi and Bilal had the paneer.” Batwara turns that into exact shares — and shows the maths behind every rupee.
@@ -80,11 +80,11 @@ export default function Home() {
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <button onClick={() => camera.current?.click()} disabled={!!busy}
-              className="flex h-14 items-center justify-center gap-3 rounded-full bg-accent px-8 text-[17px] font-medium tracking-[0.02em] text-white shadow-glow transition hover:brightness-105 active:scale-[0.98] disabled:opacity-60">
+              className="sunfill flex h-14 items-center justify-center gap-3 rounded-full px-8 text-[17px] shadow-glow transition hover:brightness-105 active:scale-[0.98] disabled:opacity-60">
               <CameraIcon /> Scan a bill
             </button>
             <button onClick={() => upload.current?.click()} disabled={!!busy}
-              className="flex h-14 items-center justify-center rounded-full border border-ink/70 px-7 font-medium tracking-[0.02em] transition hover:bg-card disabled:opacity-60">
+              className="glass flex h-14 items-center justify-center rounded-full px-7 font-normal transition hover:brightness-125 disabled:opacity-60">
               Upload photo
             </button>
           </div>
@@ -124,38 +124,31 @@ export default function Home() {
 function ReceiptStage({ preview, busy, onRetake }: { preview: string | null; busy: string; onRetake: () => void }) {
   if (!preview)
     return (
-      <div className="blobs alive relative mx-auto flex aspect-[4/5] w-full max-w-sm flex-col overflow-hidden rounded-[36px] p-5 text-white shadow-2xl ring-8 ring-night" aria-hidden>
-        <span className="label glass mx-auto rounded-full px-3 py-1 text-[11px] text-white/90">🎙️ “Chirag didn’t eat the paneer”</span>
-        <p className="mt-auto text-center text-[64px] font-normal leading-none tracking-[-0.02em] text-butter">batwara</p>
-        <div className="glass mt-auto rounded-3xl p-4">
-          {[["Margherita Pizza", "₹600", 3], ["Paneer Tikka", "₹300", 2], ["Lime Soda ×3", "₹300", 3]].map(([n, p, k]) => (
-            <div key={n as string} className="flex items-center justify-between py-1.5 text-sm">
-              <span className="flex items-center gap-2">
-                <span className="flex -space-x-1">{["#c8553d", "#3f7f7a", "#6a5390"].slice(0, k as number).map((x) => <span key={x} className="h-3.5 w-3.5 rounded-full ring-1 ring-white/60" style={{ background: x }} />)}</span>
-                {n as string}
-              </span>
-              <span className="num text-white/90">{p as string}</span>
-            </div>
-          ))}
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {[["Aditi", "₹483"], ["Bilal", "₹483"], ["Chirag", "₹334"]].map(([n, v]) => (
-              <div key={n} className="rounded-full border border-white/40 py-1.5 text-center">
-                <p className="text-[10px] text-white/75">{n}</p>
-                <p className="num text-sm font-medium">{v}</p>
-              </div>
+      <div className="relative mx-auto grid aspect-square w-full max-w-md place-items-center" aria-hidden>
+        <div className="sun absolute -inset-[2%] blur-[6px]" />
+        <div className="glass float relative w-[78%] rounded-[28px] p-6 shadow-[0_30px_70px_rgb(0_0_0/0.45)]">
+          <div className="flex items-center justify-between text-sm text-ink/70">
+            <span>The Tandoor House</span>
+            <span className="relative h-7 w-11"><i className="absolute left-0 h-7 w-7 rounded-full border border-white/70" /><i className="absolute left-4 h-7 w-7 rounded-full border border-white/70" /></span>
+          </div>
+          <div className="mt-4">
+            {[["Margherita Pizza", "600.00"], ["Paneer Tikka", "300.00"], ["Lime Soda ×3", "300.00"], ["CGST + SGST", "60.00"]].map(([n, p]) => (
+              <div key={n} className="flex justify-between border-b border-white/15 py-2 text-sm last:border-0"><span>{n}</span><span className="num">{p}</span></div>
             ))}
           </div>
+          <p className="num mt-4 text-[34px]">₹ 1260.00</p>
+          <div className="mt-3 flex items-center justify-between text-xs text-ink/60"><span>Aditi · Bilal · Chirag</span><span>🎙 “C skipped the paneer”</span></div>
         </div>
       </div>
     );
   return (
-    <div className="pop relative mx-auto w-full max-w-sm overflow-hidden rounded-[32px] bg-night p-3 shadow-2xl">
+    <div className="glass pop relative mx-auto w-full max-w-sm overflow-hidden rounded-[32px] p-3 shadow-2xl">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={preview} alt="Your bill" className="max-h-[440px] w-full rounded-3xl bg-white object-contain" />
       {busy && <div className="scanline pointer-events-none absolute inset-x-3 h-1 rounded-full bg-accent shadow-[0_0_24px_6px_rgb(200_85_61/0.55)]" />}
-      <div className="mt-3 flex items-center justify-between px-2 pb-1 text-sm text-white/80">
+      <div className="mt-3 flex items-center justify-between px-2 pb-1 text-sm text-ink/80">
         <span aria-live="polite">{busy === "reading" ? "Reading every line…" : busy === "saving" ? "Setting up your tab…" : "Couldn't read it"}</span>
-        {!busy && <button onClick={onRetake} className="rounded-full border border-white/40 px-3 py-1 font-medium text-white">Retake</button>}
+        {!busy && <button onClick={onRetake} className="rounded-full border border-white/30 px-3 py-1">Retake</button>}
       </div>
     </div>
   );

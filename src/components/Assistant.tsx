@@ -90,7 +90,7 @@ export default function Assistant({ msgs, onSend, onUndo, canUndo, disabled, peo
     : [];
 
   return (
-    <section aria-label="Assistant" className="glass-light fixed inset-x-0 bottom-0 z-40 rounded-t-[28px] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3 shadow-[0_-8px_32px_rgb(18_21_19/0.12)] md:static md:rounded-3xl md:bg-card md:p-5 md:shadow-lift">
+    <section aria-label="Assistant" className="glass-light fixed inset-x-0 bottom-0 z-40 rounded-t-[28px] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3 shadow-[0_-8px_32px_rgb(18_21_19/0.12)] md:static md:rounded-3xl md:border md:border-white/15 md:bg-white/[0.06] md:p-5 md:shadow-lift">
       <div className="mb-2 hidden items-center justify-between md:flex">
         <h2 className="display text-[23px]">Just say it</h2>
         <div className="flex items-center gap-3">
@@ -107,7 +107,7 @@ export default function Assistant({ msgs, onSend, onUndo, canUndo, disabled, peo
         )}
         {msgs.map((m, i) => (
           <div key={i} className={`pop flex ${m.role === "user" ? "justify-end" : ""}`}>
-            <div className={`max-w-[88%] rounded-3xl px-4 py-2.5 text-sm ${m.role === "user" ? "bg-night text-white" : m.kind === "error" ? "bg-bad/10 text-bad" : m.kind === "ask" ? "bg-accent-soft" : "bg-paper/70"}`}>
+            <div className={`max-w-[88%] rounded-3xl px-4 py-2.5 text-sm ${m.role === "user" ? "bg-white/10 text-ink" : m.kind === "error" ? "bg-bad/10 text-bad" : m.kind === "ask" ? "bg-accent-soft" : "bg-paper/70"}`}>
               {m.via === "voice" && <span aria-label="spoken">🎙️ </span>}{m.text}
               {m.changes && <ul className="mt-1 space-y-0.5 text-xs text-muted">{m.changes.map((c) => <li key={c}>✓ {c}</li>)}</ul>}
             </div>
@@ -122,16 +122,16 @@ export default function Assistant({ msgs, onSend, onUndo, canUndo, disabled, peo
         <button type="button" onClick={onUndo} disabled={!canUndo} aria-label="Undo" className="grid h-12 w-10 place-items-center text-lg text-muted disabled:opacity-30 md:hidden">↶</button>
         <input value={text} onChange={(e) => setText(e.target.value)} disabled={disabled || busy || listening || transcribing}
           placeholder={disabled ? "Add people first" : listening ? "Listening… tap ■ when done" : "“C didn’t have the starters”"}
-          aria-label="Tell the assistant who had what" className="h-12 min-w-0 flex-1 rounded-full bg-accent/[0.06] px-5 text-sm outline-none ring-1 ring-ink/10 focus:ring-accent disabled:opacity-60" />
+          aria-label="Tell the assistant who had what" className="h-12 min-w-0 flex-1 rounded-full bg-white/[0.06] px-5 text-sm outline-none ring-1 ring-white/15 focus:ring-accent disabled:opacity-60" />
         {canSpeak ? (
           <button type="button" onClick={mic} disabled={disabled || busy || transcribing} aria-label={listening ? "Stop and send" : "Speak"} aria-pressed={listening}
-            className={`grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent text-white shadow-glow transition disabled:opacity-40 ${listening ? "listening" : ""}`}>
-            {listening ? <span className="h-4 w-4 rounded-sm bg-white" /> : (
+            className={`sunfill grid h-12 w-12 shrink-0 place-items-center rounded-full shadow-glow transition disabled:opacity-40 ${listening ? "listening" : ""}`}>
+            {listening ? <span className="h-4 w-4 rounded-sm bg-[#1a0f12]" /> : (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
             )}
           </button>
         ) : (
-          <button disabled={disabled || busy || !text.trim()} className="h-12 shrink-0 rounded-full bg-accent px-5 text-sm font-medium text-white disabled:opacity-40">Send</button>
+          <button disabled={disabled || busy || !text.trim()} className="sunfill h-12 shrink-0 rounded-full px-5 text-sm disabled:opacity-40">Send</button>
         )}
       </form>
       {canSpeak && text.trim() && <p className="mt-1 px-1 text-[11px] text-muted">Press Enter to send</p>}

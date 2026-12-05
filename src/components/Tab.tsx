@@ -95,7 +95,7 @@ export default function Tab() {
         <div className="min-w-0 space-y-5 pb-56 md:pb-10">
           <BillHeader doc={doc} result={result} edit={edit} />
           {doc.warnings.length > 0 && (
-            <div className="rounded-3xl bg-accent-soft p-4 text-sm text-ink">
+            <div className="glass rounded-3xl p-4 text-sm text-warn">
               <p className="font-medium">Check before you split</p>
               <ul className="mt-1 list-disc space-y-0.5 pl-5">{doc.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
               <button onClick={() => edit("Dismissed scan warnings", (d) => { d.warnings = []; })} className="mt-2 text-xs font-medium underline">Looks right, dismiss</button>
@@ -113,7 +113,7 @@ export default function Tab() {
           <div className="hidden md:block"><Results doc={doc} result={result} edit={edit} /></div>
         </aside>
       </div>
-      {toast && <div role="alert" className="pop fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-full bg-night px-5 py-3 text-sm text-white shadow-xl">{toast}</div>}
+      {toast && <div role="alert" className="glass pop fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-full px-5 py-3 text-sm shadow-xl">{toast}</div>}
     </Shell>
   );
 }
@@ -150,27 +150,28 @@ function Card({ title, hint, children, action }: { title: string; hint?: string;
 function BillHeader({ doc, result, edit }: { doc: Expense; result: Result; edit: Edit }) {
   const off = doc.printedTotal != null && Math.abs(doc.printedTotal - result.billTotal) > 100;
   return (
-    <section className="blobs overflow-hidden rounded-[32px] p-2 text-white shadow-xl">
-      <div className="glass rounded-[26px] p-4 md:p-5">
+    <section className="relative overflow-hidden rounded-[28px] shadow-lift">
+      <div className="sun pointer-events-none absolute -right-16 -top-24 h-72 w-72 blur-[4px]" />
+      <div className="glass relative rounded-[28px] p-4 md:p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <select aria-label="Category" value={doc.category} onChange={(e) => edit(`Category → ${e.target.value}`, (d) => { d.category = e.target.value as Category; })}
-            className="label mb-3 rounded-full border border-white/40 bg-transparent px-3 py-1">
+            className="label mb-3 rounded-full border border-white/25 bg-transparent px-3 py-1">
             {CATEGORIES.map((c) => <option key={c} value={c} className="text-ink">{CAT_META[c].icon} {CAT_META[c].label}</option>)}
           </select>
-          <Inline value={doc.title} label="Title" className="display block w-full min-w-0 bg-transparent text-[28px] text-butter md:text-[40px]"
+          <Inline value={doc.title} label="Title" className="display block w-full min-w-0 bg-transparent text-[26px] md:text-[36px]"
             onSave={(v) => v && edit(`Renamed to ${v}`, (d) => { d.title = v.slice(0, 80); })} />
-          <p className="mt-2 text-xs text-white/70">
+          <p className="mt-2 text-xs text-ink/60">
             {[doc.date, doc.source === "sample" ? "Sample bill" : doc.source === "scan" ? "Scanned" : "Entered by hand", doc.readBy && `read by ${doc.readBy}`].filter(Boolean).join(" · ")}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="label text-white/70">Total</p>
-          <p className="num text-[28px] font-medium md:text-[40px]">{rupees(result.grandTotal)}</p>
-          {result.extrasTotal > 0 && <p className="num text-[11px] leading-tight text-white/70">bill {rupees(result.billTotal)}<br className="md:hidden" /> + extras {rupees(result.extrasTotal)}</p>}
+          <p className="label text-ink/60">Total</p>
+          <p className="num text-[28px] md:text-[40px]">{rupees(result.grandTotal)}</p>
+          {result.extrasTotal > 0 && <p className="num text-[11px] leading-tight text-ink/60">bill {rupees(result.billTotal)}<br className="md:hidden" /> + extras {rupees(result.extrasTotal)}</p>}
         </div>
       </div>
-      {off && <p className="mt-3 rounded-2xl bg-night/50 px-3 py-2 text-xs text-butter">Bill says {rupees(doc.printedTotal!)} but lines add to {rupees(result.billTotal)}.</p>}
+      {off && <p className="mt-3 rounded-2xl bg-night/50 px-3 py-2 text-xs text-warn">Bill says {rupees(doc.printedTotal!)} but lines add to {rupees(result.billTotal)}.</p>}
       </div>
     </section>
   );
@@ -197,7 +198,7 @@ function People({ doc, edit }: { doc: Expense; edit: Edit }) {
             <button onClick={() => edit(`Bill paid by ${p.name}`, (d) => { d.payer = p.id; })} aria-label={`${p.name} paid the bill`} className="flex items-center gap-1.5">
               <Avatar p={p} size={26} />
               <span className="text-sm font-medium">{p.name}</span>
-              {doc.payer === p.id && <span className="label rounded-full bg-accent-soft px-2 text-[10px] text-ink">paid</span>}
+              {doc.payer === p.id && <span className="label sunfill rounded-full px-2 text-[10px]">paid</span>}
             </button>
             <button aria-label={`Remove ${p.name}`} className="ml-0.5 text-muted opacity-60 hover:text-bad hover:opacity-100"
               onClick={() => {
@@ -210,7 +211,7 @@ function People({ doc, edit }: { doc: Expense; edit: Edit }) {
         <form onSubmit={(e) => { e.preventDefault(); add(); }} className="flex items-center gap-2">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder={empty ? "Type a name, press Enter" : "+ Add person"} aria-label="Add person"
             className={`rounded-full border border-dashed border-ink/30 bg-transparent px-4 py-2 text-sm outline-none focus:border-accent ${empty ? "w-60" : "w-36"}`} autoFocus={empty} />
-          {name && <button className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white">Add</button>}
+          {name && <button className="sunfill rounded-full px-4 py-2 text-sm">Add</button>}
         </form>
       </div>
       {empty && (
@@ -266,7 +267,7 @@ function Items({ doc, edit, flash }: { doc: Expense; edit: Edit; flash: Set<stri
               <button onClick={() => setOpen(open === it.id ? null : it.id)} className="ml-auto text-xs text-muted hover:text-ink">{open === it.id ? "close" : "more"}</button>
             </div>
             {open === it.id && (
-              <div className="pop mt-3 rounded-3xl bg-accent-soft/40 p-3">
+              <div className="pop mt-3 rounded-3xl bg-white/5 p-3">
                 <SplitEditor total={it.paise} split={it.split} people={doc.people} onSave={(s) => edit(`${it.name}: ${describe(s, doc.people)}`, (d) => { d.items.find((x) => x.id === it.id)!.split = s; })} />
                 <div className="mt-3 flex items-center justify-between text-xs">
                   <label className="flex items-center gap-2">Qty <input type="number" min={1} defaultValue={it.qty} className="w-14 rounded-lg border border-line bg-card px-2 py-1"
@@ -307,7 +308,7 @@ function SplitEditor({ total, split, people, onSave }: { total: number; split: S
     <div>
       <div className="flex gap-1 rounded-full bg-card p-1 text-xs" role="tablist">
         {([["equal", "Everyone equally"], ["qty", "By quantity"], ["percent", "%"], ["amount", "₹ exact"]] as const).map(([m, l]) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`flex-1 rounded-full px-2 py-1.5 font-medium ${mode === m ? "bg-ink text-white" : "text-muted"}`}>{l}</button>
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`flex-1 rounded-full px-2 py-1.5 ${mode === m ? "sunfill" : "text-muted"}`}>{l}</button>
         ))}
       </div>
       {mode !== "equal" && (
@@ -322,7 +323,7 @@ function SplitEditor({ total, split, people, onSave }: { total: number; split: S
       )}
       <div className="mt-2 flex items-center justify-between">
         <span className="text-xs text-bad">{err}</span>
-        <button onClick={save} disabled={!!err} className="rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-white disabled:opacity-40">Apply</button>
+        <button onClick={save} disabled={!!err} className="sunfill rounded-full px-4 py-1.5 text-xs disabled:opacity-40">Apply</button>
       </div>
     </div>
   );
@@ -466,7 +467,7 @@ function Results({ doc, result, edit }: { doc: Expense; result: Result; edit: Ed
                 <span className="num ml-auto font-medium">{rupees(t.paise)}</span>
                 <button disabled={result.issues.length > 0}
                   onClick={() => edit(`${person(t.from).name} paid ${person(t.to).name} ${rupees(t.paise)}`, (d) => { d.settled.push({ ...t, at: new Date().toISOString() }); })}
-                  className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-white disabled:opacity-40">Mark paid</button>
+                  className="sunfill rounded-full px-3 py-1 text-xs disabled:opacity-40">Mark paid</button>
               </li>
             ))}
           </ul>
