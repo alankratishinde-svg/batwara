@@ -77,6 +77,19 @@ non-bill photo (rejected with reason), bad input (400), stale edit (409), 375px 
 7. Show honesty: say *"split the dessert with Rahul"* → it asks which item, changes nothing.
 8. **Settle up** → 2 payments; **Share** sends a WhatsApp-ready summary with the link.
 
+## Design
+Direction "The product performs" (taste-skill, seed 1588177549): the home page is the product working. The hero is a live
+sample bill split by the real engine as you tap faces or phrases (no AI call). One face (Switzer), flat dark plum ground,
+one coral-pink accent on actions, no gradients, glass, shadows or monospace. Gate: `lint.mjs` 0 FAIL, `inspect.mjs` 0 FAIL
+on home, bill page and history.
+
+Photos and video (credited in the page footer):
+- "Gujrati thali" by tanbis19, CC BY 2.0, Flickr
+- "Paneer Tikka" by Jamie from Toronto, CC BY 2.0, Wikimedia Commons
+- "Hand holding a cutting glass of Indian masala chai" by Dev Jadiya, CC BY-SA 4.0, Wikimedia Commons (video poster)
+- "A Tuktuk, a local auto rickshaw, standing in the street at night" by Satyam Vishwakarma, CC0, WordPress Photo Directory
+- Video "Making chai in Kumbakonam" by Arian Zwegers, CC BY 2.0, Wikimedia Commons
+
 ## Known limits
 - PDFs: the first page is rendered in the browser (pdf.js) and read like a photo. HEIC opens in Safari; other browsers ask for a JPEG. Free models take ~5–15 s per call.
 - History is per device (tab links kept in the browser), since there is no login.

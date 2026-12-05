@@ -1,18 +1,18 @@
 "use client";
 // Browser helpers: image prep, API calls, recent tabs list.
 
-// warm sunset identities, distinct on the dark plum background
-export const PALETTE = ["#f08a4b", "#4fb3a9", "#9b7be0", "#e2b04a", "#e0568a", "#5d9be0", "#8fbf5a", "#c76fd0", "#f06a5f", "#4fc28a"];
+// person identities: distinct on the plum ground, each readable with white initials
+export const PALETTE = ["#e0603e", "#2f8f86", "#7d62c9", "#b3871c", "#c94677", "#3f78c2", "#5f8f34", "#a654b0", "#c9503f", "#2f8f5c"];
 export const colorOf = (i: number) => PALETTE[i % PALETTE.length];
 
 export const CAT_META: Record<string, { icon: string; label: string }> = {
-  food: { icon: "🍽️", label: "Food & drinks" },
-  grocery: { icon: "🛒", label: "Groceries" },
-  shopping: { icon: "🛍️", label: "Shopping" },
-  travel: { icon: "🚕", label: "Travel" },
-  entertainment: { icon: "🎬", label: "Entertainment" },
-  accommodation: { icon: "🏨", label: "Stay" },
-  other: { icon: "🧾", label: "Other" },
+  food: { icon: "", label: "Food & drinks" },
+  grocery: { icon: "", label: "Groceries" },
+  shopping: { icon: "", label: "Shopping" },
+  travel: { icon: "", label: "Travel" },
+  entertainment: { icon: "", label: "Entertainment" },
+  accommodation: { icon: "", label: "Stay" },
+  other: { icon: "", label: "Other" },
 };
 
 /** Downscale to ≤1600px JPEG: smaller upload, and models read it just as well. */

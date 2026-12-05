@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 design/
+
+# downloaded originals (web copies live in public/photos)
+assets/*.jpg
+.taste-skill/
+assets/*.webm

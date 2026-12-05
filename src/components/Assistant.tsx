@@ -90,42 +90,42 @@ export default function Assistant({ msgs, onSend, onUndo, canUndo, disabled, peo
     : [];
 
   return (
-    <section aria-label="Assistant" className="glass-light fixed inset-x-0 bottom-0 z-40 rounded-t-[28px] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3 shadow-[0_-8px_32px_rgb(18_21_19/0.12)] md:static md:rounded-3xl md:border md:border-white/15 md:bg-white/[0.06] md:p-5 md:shadow-lift">
+    <section aria-label="Assistant" className="glass-light fixed inset-x-0 bottom-0 z-40 rounded-t-[28px] px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3  md:static md:rounded-3xl md:bg-surface md:p-5 md:">
       <div className="mb-2 hidden items-center justify-between md:flex">
         <h2 className="display text-[23px]">Just say it</h2>
         <div className="flex items-center gap-3">
-          {canSpeak && <button onClick={() => { setVoiceOn(!voiceOn); audio.current?.pause(); }} aria-pressed={voiceOn} className="text-xs font-medium text-muted hover:text-ink">{voiceOn ? "🔊 Replies on" : "🔇 Replies off"}</button>}
-          <button onClick={onUndo} disabled={!canUndo} className="text-xs font-medium text-muted hover:text-ink disabled:opacity-30">↶ Undo</button>
+          {canSpeak && <button onClick={() => { setVoiceOn(!voiceOn); audio.current?.pause(); }} aria-pressed={voiceOn} className="text-[13px] font-medium text-muted hover:text-ink">{voiceOn ? "Spoken replies on" : "Spoken replies off"}</button>}
+          <button onClick={onUndo} disabled={!canUndo} className="text-[13px] font-medium text-muted hover:text-ink disabled:opacity-30">Undo</button>
         </div>
       </div>
 
       <div ref={log} className="max-h-[28vh] space-y-2 overflow-y-auto md:max-h-[40vh]" aria-live="polite">
         {!msgs.length && !disabled && (
           <div className="flex flex-wrap gap-1.5 py-1">
-            {examples.map((e) => <button key={e} onClick={() => send(e, "text")} className="rounded-full border border-ink/20 px-3 py-1.5 text-xs text-muted hover:border-ink hover:text-ink">“{e}”</button>)}
+            {examples.map((e) => <button key={e} onClick={() => send(e, "text")} className="rounded-full bg-raise px-3 py-1.5 text-[13px] text-muted hover:text-ink">“{e}”</button>)}
           </div>
         )}
         {msgs.map((m, i) => (
           <div key={i} className={`pop flex ${m.role === "user" ? "justify-end" : ""}`}>
             <div className={`max-w-[88%] rounded-3xl px-4 py-2.5 text-sm ${m.role === "user" ? "bg-white/10 text-ink" : m.kind === "error" ? "bg-bad/10 text-bad" : m.kind === "ask" ? "bg-accent-soft" : "bg-paper/70"}`}>
-              {m.via === "voice" && <span aria-label="spoken">🎙️ </span>}{m.text}
-              {m.changes && <ul className="mt-1 space-y-0.5 text-xs text-muted">{m.changes.map((c) => <li key={c}>✓ {c}</li>)}</ul>}
+              {m.via === "voice" && <span className="text-muted">Said: </span>}{m.text}
+              {m.changes && <ul className="mt-1 space-y-0.5 text-[13px] text-muted">{m.changes.map((c) => <li key={c}>{c}</li>)}</ul>}
             </div>
           </div>
         ))}
-        {busy && <div className="flex gap-1 px-2 py-1" aria-label="Thinking">{[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${i * 120}ms` }} />)}</div>}
+        {busy && <p className="px-2 py-1 text-[13px] text-muted">Working it out…</p>}
       </div>
 
-      {(transcribing || micError) && <p className={`mt-1 px-1 text-xs ${micError ? "text-bad" : "text-muted"}`} aria-live="polite">{micError || "Transcribing…"}</p>}
+      {(transcribing || micError) && <p className={`mt-1 px-1 text-[13px] ${micError ? "text-bad" : "text-muted"}`} aria-live="polite">{micError || "Transcribing…"}</p>}
 
       <form onSubmit={(e) => { e.preventDefault(); send(text, "text"); }} className="mt-2 flex items-center gap-2">
-        <button type="button" onClick={onUndo} disabled={!canUndo} aria-label="Undo" className="grid h-12 w-10 place-items-center text-lg text-muted disabled:opacity-30 md:hidden">↶</button>
+        <button type="button" onClick={onUndo} disabled={!canUndo} aria-label="Undo" className="grid h-12 place-items-center px-1 text-[14px] text-muted disabled:opacity-30 md:hidden">Undo</button>
         <input value={text} onChange={(e) => setText(e.target.value)} disabled={disabled || busy || listening || transcribing}
           placeholder={disabled ? "Add people first" : listening ? "Listening… tap ■ when done" : "“C didn’t have the starters”"}
-          aria-label="Tell the assistant who had what" className="h-12 min-w-0 flex-1 rounded-full bg-white/[0.06] px-5 text-sm outline-none ring-1 ring-white/15 focus:ring-accent disabled:opacity-60" />
+          aria-label="Tell the assistant who had what" className="h-12 min-w-0 flex-1 rounded-full bg-white/[0.06] px-5 text-sm outline-none focus:ring-2 focus:ring-accent disabled:opacity-60" />
         {canSpeak ? (
           <button type="button" onClick={mic} disabled={disabled || busy || transcribing} aria-label={listening ? "Stop and send" : "Speak"} aria-pressed={listening}
-            className={`sunfill grid h-12 w-12 shrink-0 place-items-center rounded-full shadow-glow transition disabled:opacity-40 ${listening ? "listening" : ""}`}>
+            className={`sunfill grid h-12 w-12 shrink-0 place-items-center rounded-full  transition disabled:opacity-40 ${listening ? "listening" : ""}`}>
             {listening ? <span className="h-4 w-4 rounded-sm bg-[#1a0f12]" /> : (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
             )}
@@ -134,7 +134,7 @@ export default function Assistant({ msgs, onSend, onUndo, canUndo, disabled, peo
           <button disabled={disabled || busy || !text.trim()} className="sunfill h-12 shrink-0 rounded-full px-5 text-sm disabled:opacity-40">Send</button>
         )}
       </form>
-      {canSpeak && text.trim() && <p className="mt-1 px-1 text-[11px] text-muted">Press Enter to send</p>}
+      {canSpeak && text.trim() && <p className="mt-1 px-1 text-[13px] text-muted">Press Enter to send</p>}
     </section>
   );
 }

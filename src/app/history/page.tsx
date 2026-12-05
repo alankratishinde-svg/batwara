@@ -71,7 +71,7 @@ export default function History() {
         </nav>
       </header>
 
-      <h1 className="display mt-10 text-[44px] md:text-[64px]">History</h1>
+      <h1 className="display mt-8 text-[28px]">History</h1>
       <p className="mt-2 text-muted">Every bill you split on this device, with the photo you scanned and every payment.</p>
 
       <section className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -81,11 +81,11 @@ export default function History() {
           ["Still to settle", rupees(stats.open), "across all tabs", true],
           ["Settled", rupees(stats.paid), "marked as paid"],
         ].map(([k, v, s, hot]) => (
-          <div key={k as string} className={`glass relative overflow-hidden rounded-3xl p-4 md:p-5 ${hot ? "shadow-glow" : ""}`}>
+          <div key={k as string} className={`glass relative overflow-hidden rounded-3xl p-4 md:p-5 ${hot ? "" : ""}`}>
             {hot && <div className="sun pointer-events-none absolute -right-10 -top-10 h-28 w-28 opacity-80 blur-[2px]" />}
-            <p className="label relative text-muted">{k}</p>
+            <p className="relative text-muted">{k}</p>
             <p className="num relative mt-2 text-2xl md:text-3xl">{v}</p>
-            <p className="relative mt-1 text-xs text-muted">{s}</p>
+            <p className="relative mt-1 text-[13px] text-muted">{s}</p>
           </div>
         ))}
       </section>
@@ -98,7 +98,7 @@ export default function History() {
           ))}
         </div>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by place or person" aria-label="Search history"
-          className="h-11 rounded-full bg-white/[0.06] px-5 text-sm outline-none ring-1 ring-white/15 focus:ring-accent md:w-72" />
+          className="h-11 rounded-full bg-surface px-5 text-sm outline-none focus:ring-2 focus:ring-accent md:w-72" />
       </div>
 
       {error && <p role="alert" className="mt-6 rounded-2xl bg-bad/10 px-4 py-3 text-sm text-bad">{error}</p>}
@@ -123,26 +123,26 @@ export default function History() {
                     <button onClick={() => setPhoto(x.doc.receipt)} className="group relative block h-40 w-full overflow-hidden bg-white/5" aria-label={`View bill photo for ${x.doc.title}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`/api/receipts/${x.doc.receipt}`} alt="" loading="lazy" className="h-full w-full object-cover object-top opacity-85 transition group-hover:scale-[1.03] group-hover:opacity-100" />
-                      <span className="label glass absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[10px]">View bill</span>
+                      <span className="glass absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[13px]">View bill</span>
                     </button>
                   ) : (
-                    <div className="relative grid h-40 place-items-center overflow-hidden bg-white/[0.03]">
+                    <div className="relative grid h-40 place-items-center overflow-hidden bg-raise">
                       <div className="sun absolute h-32 w-32 opacity-60 blur-[3px]" />
-                      <span className="relative text-4xl">{CAT_META[x.doc.category].icon}</span>
-                      <span className="label absolute bottom-3 left-3 text-[10px] text-muted">{x.doc.source === "sample" ? "Sample bill" : "No photo"}</span>
+                      <span className="relative text-[20px] text-muted">{CAT_META[x.doc.category].label}</span>
+                      <span className="absolute bottom-3 left-3 text-[13px] text-muted">{x.doc.source === "sample" ? "Sample bill" : "No photo"}</span>
                     </div>
                   )}
                   <a href={`/t/${x.doc.id}`} className="block p-4 hover:bg-white/[0.03]">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-lg">{x.doc.title}</p>
-                        <p className="mt-0.5 text-xs text-muted">{when(x)} · {CAT_META[x.doc.category].label}</p>
+                        <p className="mt-0.5 text-[13px] text-muted">{when(x)} · {CAT_META[x.doc.category].label}</p>
                       </div>
                       <p className="num shrink-0 text-lg">{rupees(x.r.grandTotal)}</p>
                     </div>
                     <div className="mt-3 flex items-center justify-between">
                       <div className="flex -space-x-1.5">{x.doc.people.slice(0, 6).map((p) => <Avatar key={p.id} p={p} size={24} />)}</div>
-                      <span className={`rounded-full px-2.5 py-1 text-xs ${!x.doc.people.length ? "bg-white/10 text-muted" : open ? "sunfill" : "bg-good/15 text-good"}`}>
+                      <span className={`rounded-full px-2.5 py-1 text-[13px] ${!x.doc.people.length ? "bg-white/10 text-muted" : open ? "sunfill" : "bg-good/15 text-good"}`}>
                         {!x.doc.people.length ? "Add people" : open ? `${open} to settle` : "Settled"}
                       </span>
                     </div>
@@ -154,20 +154,20 @@ export default function History() {
 
           <section aria-label="Payments" className="glass rounded-3xl p-4 md:p-5 lg:sticky lg:top-4">
             <h2 className="display text-[23px]">Payments</h2>
-            <p className="text-xs text-muted">Who pays whom, across every tab. Nothing is paid automatically.</p>
+            <p className="text-[13px] text-muted">Who pays whom, across every tab. Nothing is paid automatically.</p>
             {!payments.length ? <p className="py-6 text-center text-sm text-muted">No payments yet.</p> : (
-              <ul className="mt-3 divide-y divide-white/10">
+              <ul className="mt-3 space-y-1">
                 {payments.map((p, i) => (
                   <li key={i}>
                     <a href={`/t/${p.row.doc.id}`} className="flex items-center gap-3 py-3">
                       <div className="flex -space-x-1.5"><Avatar p={p.from!} size={28} /><Avatar p={p.to!} size={28} /></div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm">{p.from!.name} → {p.to!.name}</p>
-                        <p className="truncate text-xs text-muted">{p.row.doc.title}{p.done && p.at ? ` · paid ${new Date(p.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : ""}</p>
+                        <p className="truncate text-[13px] text-muted">{p.row.doc.title}{p.done && p.at ? ` · paid ${new Date(p.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : ""}</p>
                       </div>
                       <div className="text-right">
                         <p className="num text-sm">{rupees(p.paise)}</p>
-                        <p className={`text-[11px] ${p.done ? "text-good" : "text-warn"}`}>{p.done ? "Paid" : "Pending"}</p>
+                        <p className={`text-[13px] ${p.done ? "text-good" : "text-warn"}`}>{p.done ? "Paid" : "Pending"}</p>
                       </div>
                     </a>
                   </li>
@@ -179,9 +179,9 @@ export default function History() {
       )}
 
       {photo && (
-        <div role="dialog" aria-modal="true" aria-label="Bill photo" onClick={() => setPhoto(null)} className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4 backdrop-blur-sm">
+        <div role="dialog" aria-modal="true" aria-label="Bill photo" onClick={() => setPhoto(null)} className="fixed inset-0 z-50 grid place-items-center bg-black/75 p-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/api/receipts/${photo}`} alt="Bill photo" className="pop max-h-[88vh] max-w-full rounded-3xl shadow-2xl" />
+          <img src={`/api/receipts/${photo}`} alt="Bill photo" className="pop max-h-[88vh] max-w-full rounded-3xl " />
           <button onClick={() => setPhoto(null)} className="glass absolute right-4 top-4 rounded-full px-4 py-2 text-sm">Close</button>
         </div>
       )}
