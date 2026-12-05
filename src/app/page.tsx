@@ -75,8 +75,7 @@ export default function Home() {
             <span className="mask"><span>had what.</span></span>
           </h1>
           <div className="after-mask">
-            <p className="mt-8 max-w-[34ch] text-step-lead">Split the bill, not the friendship. Snap any bill, say who had what, and every share is worked out to the paisa.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <button onClick={() => camera.current?.click()} disabled={!!busy}
                 className="press flex h-14 items-center gap-2.5 rounded-full bg-accent px-7 text-[17px] font-medium text-accent-ink disabled:opacity-60">
                 <CameraIcon /> Scan a bill

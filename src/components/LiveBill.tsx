@@ -86,7 +86,8 @@ export default function LiveBill() {
 
         <div className="flex flex-col gap-3">
           <div>
-            <p className="text-[13px] text-muted">Say it. Tap a phrase:</p>
+            <p className="text-[17px] leading-snug text-ink">Split the bill, not the friendship. Snap any bill, say who had what, and every share is worked out to the paisa.</p>
+            <p className="mt-3 text-[13px] text-muted">Try it. Tap a phrase:</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {PHRASES.map((ph, i) => {
                 const on = used.includes(i);
