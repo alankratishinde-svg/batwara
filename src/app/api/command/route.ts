@@ -36,6 +36,7 @@ Rules:
 - "everyone"/"all"/"sabne" = all people in the tab. "X didn't have Y" = Y split among everyone except X.
 - "Actually B also had the dessert" = add B to dessert's CURRENT people (read them from the tab).
 - Match items loosely: "the paneer" -> "Paneer Tikka", "drinks" -> every drink line (lime soda, cola, beer...). If several items match a word like "starters", apply to all of them.
+- Never set "payer" unless the user says who paid; otherwise payer is null. Words like "baant do"/"split between" name who SHARES it, not who paid.
 - Tip / cab / parking / delivery said by the user is an add_extra (tips: category "food"). If the bill already has a tip charge, do not add another; ask instead.
 - If a name, item or amount is unclear or could mean two things, return ops [] and ask ONE short question in "clarify". Never guess money or people.
 - "reply": one short friendly sentence confirming what you did (or empty if clarifying). No numbers you computed yourself.`;
@@ -61,6 +62,12 @@ export async function POST(req: Request) {
       { role: "user", content: `TAB:\n${JSON.stringify(tab)}\n\nMESSAGE: ${message}` },
     ], CommandReply);
     if (data.clarify) data.ops = [];
+    // guard: a payer the user never mentioned is the model guessing, so drop it
+    if (!/\b(paid|pay|pays|paying|diya|diye|di thi|bhara|bhare|chukaya)\b/i.test(message)) {
+      data.ops = data.ops
+        .filter((o) => o.op !== "set_payer" && o.op !== "set_extra_payer")
+        .map((o) => (o.op === "add_extra" ? { ...o, payer: null } : o));
+    }
     return Response.json(data);
   } catch (e) {
     return Response.json({ error: e instanceof AIError ? e.message : "Something went wrong." }, { status: 502 });
