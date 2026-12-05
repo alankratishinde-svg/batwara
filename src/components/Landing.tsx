@@ -22,7 +22,7 @@ const R = compute(DEMO);
 const name = (id: string) => DEMO.people.find((p) => p.id === id)!;
 
 /* ---------- What one photo turns into ---------- */
-const OUTPUTS = ["The bill, read", "Aditi’s share", "Who pays whom", "The WhatsApp message"] as const;
+const OUTPUTS = ["Your bill, read in seconds", "What you owe, and why", "Who pays whom, sorted", "Ready to send to the group"] as const;
 
 function Sheet({ i }: { i: number }) {
   if (i === 0)
